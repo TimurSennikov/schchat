@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+	{% for group in group_list %}
+		<div class="chat_entry" onclick="window.location.href='/chat/groups/{{group.id}}'">
+			<h3>{{group.name}} @({{group.id}})</h3>
+		</div>
+	{% endfor %}
+{% endblock %}

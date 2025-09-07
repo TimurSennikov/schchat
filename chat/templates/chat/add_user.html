@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<div class="container">
+		<form method="POST">
+			{% csrf_token %}
+			<input list="users" name="username" label="username" />
+			<datalist id="users">
+				{% for user in everyone %}
+					<option value="{{user.username}}">
+				{% endfor %}
+			</datalist>
+
+			<input type="submit" />
+		</form>
+	</div>
+{% endblock %}

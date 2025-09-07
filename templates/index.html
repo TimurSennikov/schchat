@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block header %}
+	<h4>Ваши группы и ЛС</h4>
+{% endblock %}
+
+{% block content %}
+	<div class="container">
+		<div class="group_list">
+			{% for group in groups %}
+				<div class="group_entry" onclick="window.location.href='/chat/groups/{{group.id}}'">
+					{% if group.pic %}
+						<img class="group_img" src={{group.pic.url}}></img>
+					{% endif %}
+
+					<h2>{{group.name}} | {% if not group.dm %} {{group.members.all.count}} members {% endif %}</h2>
+				</div>
+			{% endfor %}
+		</div>
+		<a class="new_group_button" href="/chat/new">Создать группу</a>
+	</div>
+{% endblock %}

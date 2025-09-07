@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+	<div class="user_data">
+		<img class="avatar" src="{% if profile.profile_pic %}{{profile.profile_pic.url}}{% else %}{% load static %}{% static 'media/default_pic.png' %}{% endif %}"></img>
+		<h2 class="text">{{user.username}}</h3>
+		{% if profile %}		
+			<h3 class="text"><h5 class="bold text">{% if profile.bio %}About {{user.username}}: {{profile.bio}}{% else %}Nothing about {{user.username}}{% endif %}</h3>
+		{% else %}
+			<h3 class="text">User has no profile.</h3>
+		{% endif %}
+	</div>
+</div>
+
+{% endblock %}

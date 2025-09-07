@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<div class="chat_container">
+		<div class="chat_header">
+			<h3>{{group.name}}</h3>
+		</div>
+
+		<div class="chat_box">
+			<div class="other_chats">
+			</div>
+
+			<div class="chat_messages">
+				{% for message in dm.dmmessage_set.all %}	
+						<div class={% if message.from_user == user %}"chat_message_self"{% else %}"chat_message"{% endif %}>
+							<h3>{{message.from_user.username}} {{message.creation | date:"m/d h:m:s"}}</h3>
+							<h4>{{message.text}}</h4>
+						</div>
+				{% endfor %}
+			</div>
+
+			<div class="chat_member_info">
+				{% if target.profile_set.first %}
+					<h1>penis</h1>
+				{% endif %}
+			</div>
+		</div>
+
+		<div class="chat_input_field">
+			<form method="POST" action="">
+				{% csrf_token %}
+				<input type="text" name="text" placeholder="Enter text..." />
+				<input type="submit" />
+			</form>
+		</div>
+	</div>
+{% endblock %}
+
+<script>
+	document.addEventListener("load", () => {
+		let el = document.querySelector("chat_messages");
+		el.scrollTop = el.height;
+	});
+</script>

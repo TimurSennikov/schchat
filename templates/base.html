@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+	{% block title %}<title>schchat</title>{% endblock %}
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	{% block static %}
+	{% load static %}
+	<link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+	{% endblock %}
+
+	{% block static_extra %}{% endblock %}
+
+	<head>
+		<div class="header">
+			{% block head %}{% endblock %}
+
+			<a href="/">schchat</a>
+
+			<div class="header-buttons">
+				{% if user.is_authenticated %}
+					<a>{{user.username}}</a>
+				{% endif %}
+				<br/>
+			</div>
+		</div>
+	</head>
+	<body id="body">
+		{% block content %}{% endblock %}
+	</body>
+</html>
